@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "❓ Frage stellen"
+    url: https://github.com/dressler-apps/HA-Control-for-Stream-Deck/discussions/new?category=q-a
+    about: "Fragen zur Einrichtung und Bedienung"
+  - name: "📖 Anleitung"
+    url: https://dressler-apps.github.io/HA-Control-for-Stream-Deck/
+    about: "Quick Guide und Anleitung"

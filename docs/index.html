@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream-Deck-Plugin für Home Assistant – HA Control for Stream Deck</title>
+<meta name="description" content="Plugin für das Elgato Stream Deck: schaltet Steckdosen, Lichter, Szenen und Skripte aus Home Assistant, stellt Heizkörperthermostate und dimmt mit dem Stream Deck + – mit Live-Status auf den Tasten.">
+<link rel="stylesheet" href="https://dressler-apps.github.io/assets/site.css">
+<script src="https://dressler-apps.github.io/assets/site.js" defer></script>
+<style>:root{--accent:#1f9d6b}@media (prefers-color-scheme:dark){:root{--accent:#4fd1a0;--accent-ink:#06150f}}</style>
+
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="https://dressler-apps.github.io/"><span class="dot"></span>dressler-apps <small>/ HA Control for Stream Deck</small></a>
+  <nav><a href="" style="color:var(--accent);font-weight:600">Übersicht</a><a href="quickguide/">Quick Guide</a><a href="anleitung/">Anleitung</a><a href="#support">Support</a></nav>
+</div></header>
+<main>
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Stream Deck · macOS · Windows · Version 0.5.0</p>
+      <h1>HA Control for Stream Deck</h1>
+      <p class="lead">Plugin für das Elgato Stream Deck: Schalte Steckdosen, Lichter, Szenen und Skripte aus Home Assistant per Tastendruck, stelle Heizkörperthermostate, dimme mit dem Drehregler des Stream Deck + und führe ganze Abläufe mit einer Taste aus – mit Live-Status auf den Tasten.</p>
+      <div id="download">
+        <a class="btn" href="https://github.com/dressler-apps/HA-Control-for-Stream-Deck/releases/latest/download/HA-Control-for-Stream-Deck.streamDeckPlugin">⬇ Plugin herunterladen</a>
+      </div>
+      <p class="muted" style="font-size:14px">Per Doppelklick installieren. · <a href="https://github.com/dressler-apps/HA-Control-for-Stream-Deck/releases">Alle Versionen</a></p>
+    </div>
+    <img class="shot" src="img/tasten.png" alt="Sechs Tasten: Stehlampe an, Drucker aus, Arbeitszimmer-Gruppe 2/3, Thermostat Büro, Ablauf Feierabend, Szene Film">
+  </div>
+
+  <section><div class="grid">
+    <div class="card"><h3>Geräte schalten</h3><p class="muted" style="margin:0">Steckdosen, Lichter, Ventilatoren, Szenen, Skripte, Buttons und Automationen – der Status kommt live von Home Assistant.</p></div>
+    <div class="card"><h3>Gruppen</h3><p class="muted" style="margin:0">Mehrere Geräte mit einer Taste gemeinsam schalten, in einem einzigen Aufruf.</p></div>
+    <div class="card"><h3>Thermostate</h3><p class="muted" style="margin:0">Tippen wärmer, Doppeltippen kälter, Halten = feste Temperatur. Die Taste zeigt Ist und Soll.</p></div>
+    <div class="card"><h3>Abläufe</h3><p class="muted" style="margin:0">Mehrere Schritte nacheinander mit Pausen – und mit langem Druck rückwärts wieder aus.</p></div>
+    <div class="card"><h3>Drehregler (Stream Deck +)</h3><p class="muted" style="margin:0">Dimmen, Ventilatorstufe oder Solltemperatur direkt am Regler.</p></div>
+    <div class="card"><h3>Deutsch und Englisch</h3><p class="muted" style="margin:0">Einstellungen und Tastentexte folgen der Sprache der Stream-Deck-App.</p></div>
+  </div></section>
+
+  <section>
+    <h2>Loslegen</h2>
+    <div class="grid">
+      <a class="card" href="quickguide/"><h3>⚡ Quick Guide</h3><p class="muted" style="margin:0">In 5 Schritten mit Home Assistant verbunden.</p></a>
+      <a class="card" href="anleitung/"><h3>📖 Anleitung</h3><p class="muted" style="margin:0">Jede Aktion im Detail, mit Kapitel-Navigation.</p></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>So sehen die Einstellungen aus</h2>
+    <div class="gallery"><img loading="lazy" src="img/einstellungen-geraet.png" alt="Einstellungen der Aktion Gerät"><img loading="lazy" src="img/einstellungen-gruppe.png" alt="Einstellungen der Aktion Gruppe"><img loading="lazy" src="img/einstellungen-thermostat.png" alt="Einstellungen der Aktion Thermostat"><img loading="lazy" src="img/einstellungen-ablauf.png" alt="Einstellungen der Aktion Ablauf"><img loading="lazy" src="img/einstellungen-drehregler.png" alt="Einstellungen der Aktion Drehregler"></div>
+    <p class="muted" style="font-size:14px">Die Bilder zeigen Demo-Geräte.</p>
+  </section>
+
+  <section id="neu">
+    <h2>Was ist neu</h2>
+    <div class="notes"><h3>HA Control for Stream Deck 0.5.0</h3>
+<p><b>Neu</b></p>
+<ul>
+<li><b>Gruppe:</b> eine Taste schaltet mehrere Steckdosen und Lichter gemeinsam – in einem einzigen Aufruf an Home Assistant. Die Taste zeigt AN, AUS oder wie viele eingeschaltet sind (z. B. 2/3).</li>
+<li><b>Drehregler für das Stream Deck +:</b> Drehen dimmt ein Licht, ändert die Ventilatorstufe oder stellt ein Thermostat; Drücken schaltet um bzw. setzt die feste Temperatur.</li>
+<li><b>Fehler sind jetzt sichtbar:</b> Schlägt ein Befehl fehl, zeigt die Taste kurz den Grund (TOKEN, OFFLINE, HA 500, NICHT DA, EINRICHTEN); Details stehen im Plugin-Protokoll.</li>
+<li><b>Deutsche Oberfläche:</b> Einstellungen, Symbolnamen (auch die Symbolsuche) und die Texte auf den Tasten gibt es auf Deutsch.</li>
+<li>Lizenzen der enthaltenen Fremdbestandteile liegen als THIRD-PARTY-LICENSES.txt bei und sind in den Einstellungen verlinkt.</li>
+</ul>
+<p><b>Verbessert</b></p>
+<ul><li>Lange Namen wie „Arbeitszimmer“ werden auf der Taste kleiner dargestellt statt abgeschnitten.</li></ul>
+<p><b>Hinweis:</b> Der Drehregler wurde bisher nur in einer Testumgebung geprüft, noch nicht an einem echten Stream Deck +. Tasten, Gruppen, Thermostate und Abläufe sind an einem echten Home Assistant erprobt.</p>
+<h3>Bisher enthalten (seit 0.1)</h3>
+<ul>
+<li>Aktion <b>Gerät</b>: Steckdosen, Lichter, Ventilatoren, Schalter, Szenen, Skripte, Buttons und Automationen mit Live-Status</li>
+<li>Aktion <b>Thermostat</b>: Tippen wärmer, Doppeltippen kälter, Halten = feste Temperatur</li>
+<li>Aktion <b>Ablauf</b>: mehrere Schritte nacheinander mit Pausen, mit Umkehr-Ablauf beim Halten</li>
+<li>188 Symbole in 10 Kategorien mit Suche</li>
+</ul></div>
+  </section>
+
+  <section id="installation">
+    <h2>Voraussetzungen und Hinweise</h2>
+    <div class="grid">
+      <div class="card"><ul style="margin:0;padding-left:20px">
+        <li>Home Assistant im selben Netzwerk (oder erreichbar), mit einem <b>langlebigen Zugriffstoken</b></li>
+        <li>Stream-Deck-Software 7.6 oder neuer (macOS 12+ / Windows 10+)</li>
+        <li>Für den Drehregler: Stream Deck +</li>
+      </ul></div>
+      <div class="card"><p class="muted" style="margin:0">Inoffizielles Plugin, nicht von Home Assistant oder Elgato. Es spricht nur mit deinem Home Assistant und sendet nichts ins Internet; die Einstellungsseite lädt lediglich die Bedienelemente von Elgato (sdpi-components.dev). Beim Installieren fragt die Stream-Deck-App evtl. nach, weil das Plugin nicht aus dem Elgato Marketplace stammt – das bestätigst du einfach. Ohne Gewähr – teste wichtige Abläufe, bevor du dich darauf verlässt.</p></div>
+    </div>
+  </section>
+
+  <section id="support">
+    <h2>Support</h2>
+    <p class="lead" style="font-size:16px">Fragen, Fehler oder Ideen? Alles läuft über GitHub – Antworten bleiben für alle sichtbar.</p>
+    <div class="grid">
+      <a class="card" href="https://github.com/dressler-apps/HA-Control-for-Stream-Deck/discussions/new?category=q-a"><h3>❓ Frage stellen</h3><p class="muted" style="margin:0">Zur Einrichtung oder Bedienung.</p></a>
+      <a class="card" href="https://github.com/dressler-apps/HA-Control-for-Stream-Deck/issues/new?template=1-bug.yml"><h3>🐞 Fehler melden</h3><p class="muted" style="margin:0">Mit Plugin-Version und Stream Deck.</p></a>
+      <a class="card" href="https://github.com/dressler-apps/HA-Control-for-Stream-Deck/issues/new?template=2-feature.yml"><h3>💡 Wunsch äußern</h3><p class="muted" style="margin:0">Eine Idee für eine neue Funktion.</p></a>
+    </div>
+    <p class="muted" style="font-size:14px">Zum Schreiben brauchst du ein kostenloses GitHub-Konto. Bitte keine privaten Daten (Zugriffstoken, Passwörter, Adressen) mitschicken – alles ist öffentlich lesbar. <a href="https://github.com/dressler-apps/HA-Control-for-Stream-Deck/discussions">Bisherige Fragen ansehen</a></p>
+  </section>
+
+</main>
+<footer>HA Control for Stream Deck 0.5.0 · © 2026 dressler-apps · Kostenlos, ohne Gewähr · „Home Assistant“, „Elgato“ und „Stream Deck“ sind Marken ihrer Inhaber; inoffizielles Plugin, nicht mit Home Assistant oder Elgato verbunden · <a href="https://dressler-apps.github.io/">Weitere Programme</a></footer>
+</body>
+</html>

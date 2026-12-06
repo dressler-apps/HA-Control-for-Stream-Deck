@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anleitung – HA Control for Stream Deck</title>
+<meta name="description" content="Plugin für das Elgato Stream Deck: schaltet Steckdosen, Lichter, Szenen und Skripte aus Home Assistant, stellt Heizkörperthermostate und dimmt mit dem Stream Deck + – mit Live-Status auf den Tasten.">
+<link rel="stylesheet" href="https://dressler-apps.github.io/assets/site.css">
+<script src="https://dressler-apps.github.io/assets/site.js" defer></script>
+<style>:root{--accent:#1f9d6b}@media (prefers-color-scheme:dark){:root{--accent:#4fd1a0;--accent-ink:#06150f}}</style>
+<style>
+.doc{display:grid;grid-template-columns:230px 1fr;gap:34px;align-items:start}
+.doc aside{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;font-size:14.5px;padding-right:6px}
+.doc aside a{display:block;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:7px}
+.doc aside a:hover{background:var(--soft);color:var(--accent)}
+@media (max-width:860px){.doc{grid-template-columns:1fr}.doc aside{position:static;max-height:none}}
+.manual{min-width:0}
+.manual h2{scroll-margin-top:72px;margin:42px 0 12px;padding:10px 14px;font-size:22px;border-radius:10px;border-left:7px solid var(--accent);background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%)}
+.manual h2:first-child{margin-top:0}
+.manual table{border-collapse:separate;border-spacing:0;width:100%;margin:12px 0;font-size:15px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.manual th,.manual td{border-bottom:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}
+.manual tr:last-child td{border-bottom:0}
+.manual th{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.manual code{background:var(--soft);border-radius:4px;padding:1px 5px;font-size:.92em}
+.note{border-left:5px solid var(--accent);background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 14%,transparent),transparent);padding:10px 16px;margin:14px 0;border-radius:0 10px 10px 0}
+.warn{border-left-color:#e08a00;background:linear-gradient(90deg,rgba(224,138,0,.15),transparent)}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="https://dressler-apps.github.io/"><span class="dot"></span>dressler-apps <small>/ HA Control for Stream Deck</small></a>
+  <nav><a href="../">Übersicht</a><a href="../quickguide/">Quick Guide</a><a href="../anleitung/" style="color:var(--accent);font-weight:600">Anleitung</a><a href="../#support">Support</a></nav>
+</div></header>
+<main>
+
+  <p class="eyebrow">Anleitung · Version 0.5.0</p>
+  <h1>Bedienungsanleitung</h1>
+  <p class="lead">Alle Aktionen im Detail. Neu hier? Beginne mit dem <a href="../quickguide/">Quick Guide</a>.</p>
+  <div class="doc"><aside><a href="#a-start">Einrichtung</a><a href="#a-geraet">Aktion „Gerät“</a><a href="#a-gruppe">Aktion „Gruppe“</a><a href="#a-thermostat">Aktion „Thermostat“</a><a href="#a-ablauf">Aktion „Ablauf“</a><a href="#a-dial">Aktion „Drehregler“ (Stream Deck +)</a><a href="#a-look">Symbole, Beschriftung, Farben</a><a href="#a-anzeigen">Anzeigen und Fehlermeldungen</a><a href="#a-limits">Grenzen und Hinweise</a><a href="#a-trouble">Fehlerbehebung</a><a href="#a-legal">Rechtliches und Lizenzen</a></aside><div class="manual"><h2 id="a-start">Einrichtung</h2>
+<p>Das Plugin spricht direkt mit deinem Home Assistant (REST und WebSocket). Du brauchst die Adresse (z. B. <code>http://homeassistant.local:8123</code>) und einen <b>langlebigen Zugriffstoken</b> (Profil → Sicherheit → Langlebige Zugriffstoken). Beides trägst du einmalig in den <b>Verbindungseinstellungen</b> der Aktion „Gerät“ ein; sie gelten für alle Tasten und alle Aktionen.</p>
+<div class="note">Der Status kommt per WebSocket live von Home Assistant – das Plugin fragt nicht ständig ab. Verbindet es sich nicht, zeigen die Tasten einen gelben Punkt und versuchen es alle 5 Sekunden neu.</div>
+<p>Über <b>Verbindung testen</b> prüfst du Adresse und Token. Danach füllen sich die Auswahllisten aller Aktionen.</p><h2 id="a-geraet">Aktion „Gerät“</h2>
+<p>Schaltet ein einzelnes Gerät und zeigt seinen Status. Auswählbar sind Schalter und Steckdosen, Lichter, Ventilatoren, Helfer (<code>input_boolean</code>), Szenen, Skripte, Buttons und Automationen.</p>
+<table><tr><th>Einstellung</th><th>Bedeutung</th></tr>
+<tr><td>Gerät</td><td>Das Gerät aus Home Assistant. Konfigurations-, Diagnose- und versteckte Entitäten werden ausgeblendet. Nicht verfügbare Geräte (z. B. ausgeschaltete Steckdosenleiste) bleiben wählbar und sind gekennzeichnet.</td></tr>
+<tr><td>Tastenaktion</td><td><b>Umschalten</b>, <b>Einschalten</b>, <b>Ausschalten</b> oder <b>Nur Status anzeigen</b>.</td></tr>
+<tr><td>Symbol, Beschriftung</td><td>Symbol aus 188 Symbolen (mit Suche) und eigener Name. „Automatisch“ wählt ein passendes Symbol je nach Gerätetyp.</td></tr>
+<tr><td>Farbe (an) / (aus)</td><td>Hintergrundfarben der Taste.</td></tr></table>
+<p>Szenen und Buttons werden immer nur ausgelöst (Anzeige START). Bei Skripten startet „Einschalten“ das Skript, „Ausschalten“ stoppt es. Bei Automationen schaltet die Taste die Automation ein oder aus.</p><h2 id="a-gruppe">Aktion „Gruppe“</h2>
+<p>Eine Taste für mehrere Steckdosen, Lichter oder Ventilatoren. Home Assistant bekommt <b>einen einzigen Aufruf</b> für alle – das ist schneller und zuverlässiger als mehrere einzelne Tasten.</p>
+<ul><li>Hake in der Liste die Geräte an (mit Filterfeld).</li>
+<li><b>Umschalten</b>: Ist mindestens ein Gerät an, werden alle ausgeschaltet, sonst alle eingeschaltet. Alternativ <b>Alle einschalten</b> oder <b>Alle ausschalten</b>.</li>
+<li>Die Taste zeigt <b>AN</b>, <b>AUS</b> oder die Anzahl der eingeschalteten Geräte, z. B. <b>2/3</b>.</li></ul><h2 id="a-thermostat">Aktion „Thermostat“</h2>
+<p>Für Heizkörperthermostate (<code>climate</code>). Die Taste zeigt <b>Ist → Soll</b>, z. B. <code>19.5 → 20.0°</code>, und färbt sich, solange geheizt wird.</p>
+<table><tr><th>Bedienung</th><th>Wirkung</th></tr>
+<tr><td>Tippen</td><td>Um den Schritt wärmer (Standard 1 °C)</td></tr>
+<tr><td>Doppeltippen</td><td>Um den Schritt kälter</td></tr>
+<tr><td>Halten (0,5 s)</td><td>Auf die feste Temperatur („Halten setzt“, Standard 21 °C)</td></tr></table>
+<p>Die Temperatur rastet auf die Schrittweite des Thermostats ein und bleibt in dessen Grenzen. Steht ein Thermostat im Modus „auto“, kann sein Zeitplan deinen Wert überschreiben – mit <b>Manueller Modus</b> schaltet das Plugin vorher auf die Voreinstellung „manual“.</p><h2 id="a-ablauf">Aktion „Ablauf“</h2>
+<p>Führt mehrere Schritte nacheinander aus: <b>Schalten</b> (an, aus, umschalten), <b>Temperatur</b> setzen und <b>Warten</b> (Sekunden). Mit den Pfeilen sortierst du die Schritte um.</p>
+<ul><li>Zwischen zwei Schalt- oder Temperaturschritten liegen 200 ms, bei Steckdosen derselben Leiste 600 ms – für zuverlässiges Schalten.</li>
+<li>Schlägt ein Schritt fehl, wird er einmal wiederholt. Nach dem Ablauf prüft das Plugin die Zustände (Anzeige <b>PRÜFEN</b>) und sendet nicht umgesetzte Schaltungen erneut.</li>
+<li>Die Taste zeigt den Fortschritt (<b>3/5</b>), am Ende <b>OK</b> oder <b>FEHLER</b>.</li>
+<li><b>Erneutes Drücken</b> während des Ablaufs bricht ihn ab.</li>
+<li><b>Taste halten (0,5 s)</b> startet den <b>Umkehr-Ablauf</b>: Die Schritte laufen von unten nach oben, alles „an“ wird „aus“, Umschalten bleibt, Pausen bleiben; „aus“- und Temperaturschritte entfallen. So fährst du z. B. ein Arbeitszimmer in der richtigen Reihenfolge wieder herunter.</li></ul><h2 id="a-dial">Aktion „Drehregler“ (Stream Deck +)</h2>
+<p>Für die Regler des Stream Deck +. Wähle ein Licht, einen Ventilator oder ein Thermostat.</p>
+<table><tr><th>Bedienung</th><th>Licht / Ventilator</th><th>Thermostat</th></tr>
+<tr><td>Drehen</td><td>Helligkeit bzw. Stufe in Prozent (Standard 5 % pro Raste); bei 0 % wird ausgeschaltet</td><td>Solltemperatur (Standard 0,5 °C pro Raste)</td></tr>
+<tr><td>Drücken / Display antippen</td><td>Ein- bzw. ausschalten</td><td>Feste Temperatur setzen („Drücken setzt“)</td></tr></table>
+<p>Mehrere schnelle Rastungen werden zu <b>einem</b> Aufruf zusammengefasst. Das Display zeigt Name, Symbol, Wert und einen Balken.</p>
+<div class="note warn">Der Drehregler wurde bisher nur in einer Testumgebung geprüft, noch nicht an einem echten Stream Deck +. Für Tastenaktionen gilt das nicht.</div><h2 id="a-look">Symbole, Beschriftung, Farben</h2>
+<p>Alle Aktionen verwenden dieselbe Symbolauswahl: 188 Symbole in 10 Kategorien, durchsuchbar (auf Deutsch und Englisch). „Automatisch“ wählt je nach Gerätetyp ein Symbol, „–“ zeigt keins. Lange Namen werden auf der Taste kleiner dargestellt. Farbfelder zeigen den Standardwert des Plugins, solange du nichts änderst.</p><h2 id="a-anzeigen">Anzeigen und Fehlermeldungen</h2>
+<p>Ein <b>gelber Punkt</b> auf der Taste bedeutet: keine Verbindung zu Home Assistant oder das Gerät ist nicht verfügbar (<b>N/A</b>).</p>
+<p>Schlägt ein Befehl fehl, zeigt die Taste 2,5 Sekunden lang in Rot den Grund:</p>
+<table><tr><th>Anzeige</th><th>Bedeutung</th><th>Abhilfe</th></tr>
+<tr><td>TOKEN</td><td>Zugriffstoken ungültig oder gelöscht</td><td>Neuen Token in Home Assistant erzeugen und eintragen</td></tr>
+<tr><td>OFFLINE</td><td>Home Assistant nicht erreichbar</td><td>Adresse, Netzwerk und Home Assistant prüfen</td></tr>
+<tr><td>HA 500 (o. ä.)</td><td>Home Assistant meldet einen Fehler</td><td>Protokoll von Home Assistant ansehen</td></tr>
+<tr><td>NICHT DA</td><td>Gerät oder Dienst existiert nicht (mehr)</td><td>Gerät in der Taste neu wählen</td></tr>
+<tr><td>EINRICHTEN</td><td>Adresse oder Token fehlt</td><td>Verbindungseinstellungen ausfüllen</td></tr>
+<tr><td>FEHLER</td><td>Sonstiger Fehler</td><td>Plugin-Protokoll (siehe unten)</td></tr></table>
+<p>Die genaue Ursache steht zusätzlich im Plugin-Protokoll: macOS <code>~/Library/Application Support/com.elgato.StreamDeck/Plugins/com.homecontrol.ha.sdPlugin/logs/</code>, Windows <code>%appdata%\Elgato\StreamDeck\Plugins\com.homecontrol.ha.sdPlugin\logs\</code>.</p><h2 id="a-limits">Grenzen und Hinweise</h2>
+<ul><li>Das Plugin zeigt nur Entitäten der Bereiche Schalter, Licht, Ventilator, Helfer, Szene, Skript, Button, Automation und Thermostat.</li>
+<li>Geräte, die über Cloud-Dienste (z. B. Tuya) angebunden sind, können Befehle gelegentlich verlieren; Abläufe wiederholen und prüfen deshalb.</li>
+<li>Mehrere Tasten für denselben Raum nacheinander zu drücken, ist weniger zuverlässig als eine Gruppe oder ein Ablauf.</li>
+<li>Der Zugriffstoken wird in den Einstellungen der Stream-Deck-App auf deinem Rechner gespeichert.</li></ul><h2 id="a-trouble">Fehlerbehebung</h2>
+<ul><li><b>Liste „Gerät“ ist leer:</b> Verbindungseinstellungen prüfen und „Verbindung testen“ klicken.</li>
+<li><b>Taste bleibt grau mit „…“:</b> Home Assistant kennt das Gerät noch nicht – kurz warten oder Gerät neu wählen.</li>
+<li><b>Gerät fehlt in der Liste:</b> Ist es in Home Assistant als versteckt, deaktiviert oder als Konfiguration/Diagnose markiert, blendet das Plugin es aus.</li>
+<li><b>Etwas anderes?</b> <a href="https://github.com/dressler-apps/HA-Control-for-Stream-Deck/discussions/new?category=q-a">Frage stellen</a> oder <a href="https://github.com/dressler-apps/HA-Control-for-Stream-Deck/issues/new?template=1-bug.yml">Fehler melden</a>.</li></ul><h2 id="a-legal">Rechtliches und Lizenzen</h2>
+<p>Kostenlos, ohne Gewähr. Inoffizielles Plugin, nicht mit Home Assistant (Open Home Foundation) oder Elgato verbunden; „Home Assistant“, „Elgato“ und „Stream Deck“ sind Marken ihrer Inhaber. Das Plugin enthält Open-Source-Bestandteile (u. a. Elgato Stream Deck SDK, ws, Lucide-Symbole); ihre Lizenztexte stehen in <a href="https://github.com/dressler-apps/HA-Control-for-Stream-Deck/blob/main/THIRD-PARTY-LICENSES.txt">THIRD-PARTY-LICENSES.txt</a> und liegen dem Plugin bei.</p></div></div>
+
+</main>
+<footer>HA Control for Stream Deck 0.5.0 · © 2026 dressler-apps · Kostenlos, ohne Gewähr · „Home Assistant“, „Elgato“ und „Stream Deck“ sind Marken ihrer Inhaber; inoffizielles Plugin, nicht mit Home Assistant oder Elgato verbunden · <a href="https://dressler-apps.github.io/">Weitere Programme</a></footer>
+</body>
+</html>
